@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import status_badge %}
+{% block title %}My Dashboard{% endblock %}
+{% block content %}
+<h2 class="page-title mb-1">Welcome, {{ current_user.full_name }}!</h2>
+<p class="text-muted mb-4">Find your next adventure below.</p>
+
+<h5 class="mb-3">Available Treks</h5>
+{% include 'user/_trek_list.html' %}
+
+<h5 class="mt-4 mb-3">My Recent Bookings</h5>
+<div class="card">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead><tr><th>Trek Name</th><th>Booking Date</th><th>Status</th><th class="text-end">Action</th></tr></thead>
+      <tbody>
+        {% for b in my_bookings %}
+        <tr>
+          <td class="fw-semibold">{{ b.trek.name }}</td>
+          <td>{{ b.booking_date }}</td>
+          <td>{{ status_badge(b.status) }}</td>
+          <td class="text-end">
+            <a href="{{ url_for('user.trek_details', trek_id=b.trek.id) }}" class="btn btn-sm btn-outline-primary">View Details</a>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="4" class="text-center text-muted py-3">You haven't booked any treks yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

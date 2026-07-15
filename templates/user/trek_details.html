@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import status_badge, difficulty_pill %}
+{% block title %}{{ trek.name }}{% endblock %}
+{% block content %}
+<a href="{{ url_for('user.treks') }}" class="btn btn-sm btn-outline-secondary mb-3">&larr; Back to Treks</a>
+<h2 class="page-title mb-4">{{ trek.name }}</h2>
+
+<div class="card">
+  <div class="card-body p-4">
+    <div class="row">
+      <div class="col-md-7">
+        <dl class="row mb-0">
+          <dt class="col-4 text-muted fw-normal">Location</dt><dd class="col-8">{{ trek.location }}</dd>
+          <dt class="col-4 text-muted fw-normal">Difficulty</dt><dd class="col-8">{{ difficulty_pill(trek.difficulty) }}</dd>
+          <dt class="col-4 text-muted fw-normal">Duration</dt><dd class="col-8">{{ trek.duration }} days</dd>
+          <dt class="col-4 text-muted fw-normal">Start Date</dt><dd class="col-8">{{ trek.start_date or 'To be announced' }}</dd>
+          <dt class="col-4 text-muted fw-normal">End Date</dt><dd class="col-8">{{ trek.end_date or 'To be announced' }}</dd>
+          <dt class="col-4 text-muted fw-normal">Available Slots</dt><dd class="col-8">{{ trek.available_slots }} of {{ trek.total_slots }}</dd>
+          <dt class="col-4 text-muted fw-normal">Status</dt><dd class="col-8">{{ status_badge(trek.status) }}</dd>
+        </dl>
+      </div>
+      <div class="col-md-5">
+        <div class="p-3 bg-light rounded">
+          {% if already_booked %}
+            <p class="mb-2 fw-semibold text-success">You have booked this trek.</p>
+            <a href="{{ url_for('user.bookings') }}" class="btn btn-outline-primary w-100">Go to My Bookings</a>
+          {% elif trek.status != 'Open' %}
+            <p class="mb-2 text-muted">Booking is closed for this trek.</p>
+            <button class="btn btn-secondary w-100" disabled>Booking Unavailable</button>
+          {% elif trek.available_slots <= 0 %}
+            <p class="mb-2 text-danger">This trek is fully booked.</p>
+            <button class="btn btn-secondary w-100" disabled>No Slots Left</button>
+          {% else %}
+            <p class="mb-2">Ready for the adventure?</p>
+            <form method="post" action="{{ url_for('user.book_trek', trek_id=trek.id) }}">
+              <button class="btn btn-primary w-100">Book Now</button>
+            </form>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    {% if trek.description %}
+    <hr>
+    <h6>Description</h6>
+    <p class="mb-0 text-muted">{{ trek.description }}</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

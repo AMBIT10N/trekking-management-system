@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import status_badge %}
+{% block title %}My Bookings{% endblock %}
+{% block content %}
+<h2 class="page-title mb-4">My Bookings</h2>
+
+<div class="card">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead>
+        <tr><th>Trek Name</th><th>Booking Date</th><th>Trek Dates</th><th>Status</th><th class="text-end">Action</th></tr>
+      </thead>
+      <tbody>
+        {% for b in bookings %}
+        <tr>
+          <td class="fw-semibold">{{ b.trek.name }}</td>
+          <td>{{ b.booking_date }}</td>
+          <td>
+            {% if b.trek.start_date and b.trek.end_date %}
+              {{ b.trek.start_date }} &rarr; {{ b.trek.end_date }}
+            {% else %}—{% endif %}
+          </td>
+          <td>{{ status_badge(b.status) }}</td>
+          <td class="text-end">
+            <a href="{{ url_for('user.trek_details', trek_id=b.trek.id) }}" class="btn btn-sm btn-outline-primary">Details</a>
+            {% if b.status == 'Booked' %}
+            <form method="post" action="{{ url_for('user.cancel_booking', booking_id=b.id) }}" class="d-inline"
+                  onsubmit="return confirm('Cancel this booking?');">
+              <button class="btn btn-sm btn-outline-danger">Cancel</button>
+            </form>
+            {% endif %}
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5" class="text-center text-muted py-4">No bookings yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

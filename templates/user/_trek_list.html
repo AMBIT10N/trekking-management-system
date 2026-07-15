@@ -1,0 +1,57 @@
+{% from '_macros.html' import difficulty_pill %}
+
+<form class="row g-2 mb-3" method="get">
+  <div class="col-sm-4">
+    <input type="text" name="q" value="{{ filters.q }}" class="form-control" placeholder="Search by trek name">
+  </div>
+  <div class="col-sm-3">
+    <select name="difficulty" class="form-select">
+      <option value="">Difficulty: All</option>
+      {% for d in ['Easy', 'Moderate', 'Hard'] %}
+        <option value="{{ d }}" {{ 'selected' if filters.difficulty == d }}>{{ d }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-sm-3">
+    <select name="location" class="form-select">
+      <option value="">Location: All</option>
+      {% for loc in locations %}
+        <option value="{{ loc }}" {{ 'selected' if filters.location == loc }}>{{ loc }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-sm-2 d-grid">
+    <button class="btn btn-outline-primary">Filter</button>
+  </div>
+</form>
+
+<div class="card">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead>
+        <tr><th>Trek Name</th><th>Location</th><th>Difficulty</th><th>Duration</th><th>Available</th><th class="text-end">Action</th></tr>
+      </thead>
+      <tbody>
+        {% for t in treks %}
+        <tr>
+          <td class="fw-semibold">{{ t.name }}</td>
+          <td>{{ t.location }}</td>
+          <td>{{ difficulty_pill(t.difficulty) }}</td>
+          <td>{{ t.duration }} days</td>
+          <td>{{ t.available_slots }}</td>
+          <td class="text-end">
+            {% if t.id in booked_ids %}
+              <span class="badge bg-success">Booked</span>
+              <a href="{{ url_for('user.trek_details', trek_id=t.id) }}" class="btn btn-sm btn-outline-secondary">Details</a>
+            {% else %}
+              <a href="{{ url_for('user.trek_details', trek_id=t.id) }}" class="btn btn-sm btn-primary">View &amp; Book</a>
+            {% endif %}
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6" class="text-center text-muted py-4">No open treks match your filters.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
