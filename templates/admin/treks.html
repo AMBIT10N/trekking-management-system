@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import status_badge, difficulty_pill %}
+{% block title %}Manage Treks{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2 class="page-title mb-0">Treks</h2>
+  <a href="{{ url_for('admin.add_trek') }}" class="btn btn-primary">+ Add New Trek</a>
+</div>
+
+<form class="mb-3" method="get" action="{{ url_for('admin.treks') }}">
+  <div class="input-group" style="max-width: 420px;">
+    <input type="text" name="q" value="{{ q }}" class="form-control" placeholder="Search treks by name, location or ID">
+    <button class="btn btn-outline-primary">Search</button>
+  </div>
+</form>
+
+<div class="card">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead>
+        <tr>
+          <th>ID</th><th>Trek Name</th><th>Location</th><th>Difficulty</th>
+          <th>Duration</th><th>Slots</th><th>Staff</th><th>Status</th><th class="text-end">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for t in treks %}
+        <tr>
+          <td>{{ t.id }}</td>
+          <td class="fw-semibold">{{ t.name }}</td>
+          <td>{{ t.location }}</td>
+          <td>{{ difficulty_pill(t.difficulty) }}</td>
+          <td>{{ t.duration }} days</td>
+          <td>{{ t.available_slots }}/{{ t.total_slots }}</td>
+          <td>{{ t.staff.full_name if t.staff else '—' }}</td>
+          <td>{{ status_badge(t.status) }}</td>
+          <td class="text-end">
+            <a href="{{ url_for('admin.edit_trek', trek_id=t.id) }}" class="btn btn-sm btn-outline-primary">Edit</a>
+            <form method="post" action="{{ url_for('admin.delete_trek', trek_id=t.id) }}" class="d-inline"
+                  onsubmit="return confirm('Delete this trek and all its bookings?');">
+              <button class="btn btn-sm btn-outline-danger">Delete</button>
+            </form>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="9" class="text-center text-muted py-4">No treks found.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

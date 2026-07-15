@@ -1,0 +1,13 @@
+{% macro status_badge(status) %}
+  {% set colors = {
+      'Open': 'success', 'Closed': 'secondary', 'Pending': 'warning',
+      'Approved': 'info', 'Started': 'info', 'Completed': 'primary',
+      'Booked': 'success', 'Cancelled': 'danger',
+      'active': 'success', 'approved': 'success', 'blacklisted': 'danger'
+  } %}
+  <span class="badge bg-{{ colors.get(status, 'secondary') }}">{{ status|capitalize }}</span>
+{% endmacro %}
+
+{% macro difficulty_pill(difficulty) %}
+  <span class="badge diff-{{ difficulty|lower }}">{{ difficulty }}</span>
+{% endmacro %}

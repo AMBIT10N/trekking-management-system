@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import status_badge %}
+{% block title %}Manage Users{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+  <h2 class="page-title mb-0">Users</h2>
+  <form method="get" action="{{ url_for('admin.users') }}">
+    <div class="input-group" style="max-width: 320px;">
+      <input type="text" name="q" value="{{ q }}" class="form-control" placeholder="Search name / email / ID">
+      <button class="btn btn-outline-primary">Search</button>
+    </div>
+  </form>
+</div>
+
+<div class="card">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead>
+        <tr><th>User ID</th><th>Name</th><th>Email</th><th>Contact</th><th>Bookings</th><th>Status</th><th class="text-end">Action</th></tr>
+      </thead>
+      <tbody>
+        {% for u in users %}
+        <tr>
+          <td>U{{ '%03d'|format(u.id) }}</td>
+          <td class="fw-semibold">{{ u.full_name }}</td>
+          <td>{{ u.email }}</td>
+          <td>{{ u.contact or '—' }}</td>
+          <td>{{ u.bookings|length }}</td>
+          <td>{{ status_badge(u.status) }}</td>
+          <td class="text-end">
+            <form method="post" action="{{ url_for('admin.toggle_user', user_id=u.id) }}" class="d-inline">
+              {% if u.status == 'blacklisted' %}
+                <button class="btn btn-sm btn-success">Reactivate</button>
+              {% else %}
+                <button class="btn btn-sm btn-outline-danger">Blacklist</button>
+              {% endif %}
+            </form>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="7" class="text-center text-muted py-4">No users found.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
