@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import status_badge %}
+{% block title %}Manage {{ trek.name }}{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2 class="page-title mb-0">{{ trek.name }}</h2>
+  <a href="{{ url_for('staff.dashboard') }}" class="btn btn-sm btn-outline-secondary">&larr; Back</a>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-5">
+    <div class="card mb-4">
+      <div class="card-body">
+        <h5 class="mb-3">Trek Information</h5>
+        <dl class="row mb-0">
+          <dt class="col-5 text-muted fw-normal">Location</dt><dd class="col-7">{{ trek.location }}</dd>
+          <dt class="col-5 text-muted fw-normal">Difficulty</dt><dd class="col-7">{{ trek.difficulty }}</dd>
+          <dt class="col-5 text-muted fw-normal">Duration</dt><dd class="col-7">{{ trek.duration }} days</dd>
+          <dt class="col-5 text-muted fw-normal">Start</dt><dd class="col-7">{{ trek.start_date or '—' }}</dd>
+          <dt class="col-5 text-muted fw-normal">End</dt><dd class="col-7">{{ trek.end_date or '—' }}</dd>
+          <dt class="col-5 text-muted fw-normal">Total Slots</dt><dd class="col-7">{{ trek.total_slots }}</dd>
+          <dt class="col-5 text-muted fw-normal">Status</dt><dd class="col-7">{{ status_badge(trek.status) }}</dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-body">
+        <h5 class="mb-3">Update Trek</h5>
+        <form method="post">
+          <input type="hidden" name="action" value="update">
+          <div class="mb-3">
+            <label class="form-label">Available Slots</label>
+            <input type="number" name="available_slots" min="0" max="{{ trek.total_slots }}"
+                   class="form-control" value="{{ trek.available_slots }}">
+            <div class="form-text">Cannot exceed total slots ({{ trek.total_slots }}).</div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Status</label>
+            <select name="status" class="form-select">
+              <option value="Open" {{ 'selected' if trek.status == 'Open' }}>Open</option>
+              <option value="Closed" {{ 'selected' if trek.status == 'Closed' }}>Closed</option>
+            </select>
+          </div>
+          <button class="btn btn-primary">Save Changes</button>
+        </form>
+
+        <hr>
+        <div class="d-flex gap-2">
+          <form method="post"><input type="hidden" name="action" value="start">
+            <button class="btn btn-outline-primary btn-sm"
+                    {{ 'disabled' if trek.status in ['Started','Completed'] }}>Mark as Started</button>
+          </form>
+          <form method="post"><input type="hidden" name="action" value="complete">
+            <button class="btn btn-success btn-sm"
+                    {{ 'disabled' if trek.status == 'Completed' }}>Mark as Completed</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-7">
+    <div class="card h-100">
+      <div class="card-body">
+        <h5 class="mb-3">Participants ({{ participants|length }})</h5>
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead><tr><th>Name</th><th>Email</th><th>Booking Date</th><th>Status</th></tr></thead>
+            <tbody>
+              {% for b in participants %}
+              <tr>
+                <td>{{ b.user.full_name }}</td>
+                <td>{{ b.user.email }}</td>
+                <td>{{ b.booking_date }}</td>
+                <td>{{ status_badge(b.status) }}</td>
+              </tr>
+              {% else %}
+              <tr><td colspan="4" class="text-center text-muted py-3">No participants registered yet.</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import status_badge %}
+{% block title %}Staff Dashboard{% endblock %}
+{% block content %}
+<h2 class="page-title mb-1">My Dashboard</h2>
+<p class="text-muted mb-4">Welcome, {{ current_user.full_name }}.</p>
+
+<div class="row g-3 mb-4">
+  {% set cards = [
+      ('Assigned Treks', assigned_count, '&#9968;'),
+      ('Total Participants', total_participants, '&#128101;'),
+      ('Open Treks', open_treks, '&#9989;')
+  ] %}
+  {% for label, value, icon in cards %}
+  <div class="col-6 col-lg-4">
+    <div class="card stat-card h-100">
+      <div class="card-body d-flex align-items-center gap-3">
+        <div class="stat-icon">{{ icon|safe }}</div>
+        <div>
+          <div class="stat-value">{{ value }}</div>
+          <div class="stat-label">{{ label }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+<h5 class="mb-3">My Assigned Treks</h5>
+<div class="card">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead>
+        <tr><th>Trek Name</th><th>Location</th><th>Participants</th><th>Slots</th><th>Status</th><th class="text-end">Action</th></tr>
+      </thead>
+      <tbody>
+        {% for t in treks %}
+        <tr>
+          <td class="fw-semibold">{{ t.name }}</td>
+          <td>{{ t.location }}</td>
+          <td>{{ t.participant_count }}</td>
+          <td>{{ t.available_slots }}/{{ t.total_slots }}</td>
+          <td>{{ status_badge(t.status) }}</td>
+          <td class="text-end">
+            <a href="{{ url_for('staff.manage_trek', trek_id=t.id) }}" class="btn btn-sm btn-outline-primary">Manage</a>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6" class="text-center text-muted py-4">No treks assigned to you yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
