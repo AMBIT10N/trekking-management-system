@@ -1,0 +1,88 @@
+:root {
+    --tm-primary: #1f7a56;      /* pine green */
+    --tm-primary-dark: #15563c;
+    --tm-accent: #e8a33d;       /* trail amber */
+    --tm-bg: #f5f7f6;
+    --tm-sidebar: #14332a;
+}
+
+body {
+    background-color: var(--tm-bg);
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    color: #26302c;
+}
+
+/*  Top navbar  */
+.app-navbar {
+    background: linear-gradient(90deg, var(--tm-primary-dark), var(--tm-primary));
+}
+.app-navbar .navbar-brand { color: #fff; letter-spacing: .3px; }
+
+/*  Sidebar  */
+.sidebar {
+    background: var(--tm-sidebar);
+    min-height: calc(100vh - 56px);
+}
+.sidebar .nav-link {
+    color: #cde6da;
+    border-radius: 8px;
+    padding: .55rem .85rem;
+    margin-bottom: .2rem;
+    font-size: .95rem;
+}
+.sidebar .nav-link:hover { background: rgba(255, 255, 255, .08); color: #fff; }
+.sidebar .nav-link.active { background: var(--tm-primary); color: #fff; }
+.sidebar .nav-heading {
+    color: #7fb8a1;
+    font-size: .72rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 1rem .85rem .4rem;
+}
+
+/*  Auth pages  */
+.auth-wrapper {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #14332a, #1f7a56);
+    padding: 1.5rem;
+}
+.auth-card { width: 100%; max-width: 420px; border: none; border-radius: 14px; }
+.auth-brand { color: #eafff4; text-align: center; margin-bottom: 1rem; }
+
+/*  Cards / stats  */
+.stat-card { border: none; border-radius: 12px; box-shadow: 0 1px 4px rgba(0, 0, 0, .06); }
+.stat-card .stat-icon {
+    width: 44px; height: 44px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(31, 122, 86, .12); color: var(--tm-primary); font-size: 1.3rem;
+}
+.stat-value { font-size: 1.8rem; font-weight: 700; line-height: 1; }
+.stat-label { color: #6c7a73; font-size: .85rem; }
+
+.card { border-radius: 12px; }
+.table { background: #fff; }
+.table thead th { color: #55635c; font-weight: 600; font-size: .85rem; }
+
+.btn-primary { background: var(--tm-primary); border-color: var(--tm-primary); }
+.btn-primary:hover { background: var(--tm-primary-dark); border-color: var(--tm-primary-dark); }
+.btn-outline-primary { color: var(--tm-primary); border-color: var(--tm-primary); }
+.btn-outline-primary:hover { background: var(--tm-primary); border-color: var(--tm-primary); }
+a { color: var(--tm-primary); }
+
+.page-title { font-weight: 700; }
+
+/*  bar chart  */
+.bar-row { display: flex; align-items: center; margin-bottom: .55rem; gap: .75rem; }
+.bar-row .bar-label { width: 150px; font-size: .85rem; color: #45524c; }
+.bar-track { flex: 1; background: #e7ece9; border-radius: 6px; height: 18px; overflow: hidden; }
+.bar-fill { background: var(--tm-primary); height: 100%; border-radius: 6px; }
+.bar-count { width: 28px; text-align: right; font-size: .85rem; color: #45524c; }
+
+/* difficulty pills */
+.diff-easy { background: #e3f4ea !important; color: #1f7a56 !important; }
+.diff-moderate { background: #fff3df !important; color: #b9791b !important; }
+.diff-hard { background: #fbe4e4 !important; color: #b23b3b !important; }
